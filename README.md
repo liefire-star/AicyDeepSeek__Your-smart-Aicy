@@ -23,7 +23,7 @@
 
 ## 环境要求
 
-- 已 root 的魅族手机（实测：魅族 16th Plus，Android 10 / API 29 / arm64-v8a）
+- 已 root 的魅族Flyme手机（实测：魅族 16th Plus，Android 10 / API 29 / arm64-v8a / Flyme9beta）
 - Magisk + LSPosed（Xposed API 82+）
 - 可访问 `api.deepseek.com`（余额功能需访问各平台开放接口）
 
