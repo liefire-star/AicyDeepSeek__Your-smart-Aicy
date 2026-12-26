@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="24dp"
+    android:paddingTop="8dp"
+    android:paddingRight="24dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        style="@style/Text.FieldLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="人设名称" />
+
+    <EditText
+        android:id="@+id/et_dialog_name"
+        style="@style/Widget.Aicy.Input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="例如：默认人设 / 翻译官 / 段子手"
+        android:inputType="text"
+        android:singleLine="true" />
+
+    <TextView
+        style="@style/Text.FieldLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="系统提示词" />
+
+    <EditText
+        android:id="@+id/et_dialog_text"
+        style="@style/Widget.Aicy.Input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="top"
+        android:hint="描述这个人的说话方式、身份和回答要求…"
+        android:inputType="textMultiLine"
+        android:minLines="6" />
+</LinearLayout>

@@ -1,0 +1,672 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/md_page_bg"
+    android:orientation="vertical">
+
+    <!-- 顶部标题栏 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingLeft="20dp"
+        android:paddingTop="18dp"
+        android:paddingRight="20dp"
+        android:paddingBottom="10dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Aicy DeepSeek"
+                android:textColor="@color/md_on_surface"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="语音助手接入 · 设置"
+                android:textColor="@color/md_on_surface_variant"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_saved_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:background="@drawable/bg_btn_tonal"
+            android:paddingLeft="12dp"
+            android:paddingTop="6dp"
+            android:paddingRight="12dp"
+            android:paddingBottom="6dp"
+            android:text="未保存"
+            android:textColor="@color/md_on_secondary_container"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="16dp"
+            android:paddingTop="4dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="24dp">
+
+            <!-- 连接与模型 -->
+            <LinearLayout
+                style="@style/Widget.Aicy.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    style="@style/Text.SectionTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="连接与模型" />
+
+                <TextView
+                    style="@style/Text.SectionDesc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="API Key 只保存在本机，并通过只读接口提供给 Aicy。" />
+
+                <Switch
+                    android:id="@+id/sw_enabled"
+                    style="@style/Widget.Aicy.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="启用模块" />
+
+                <TextView
+                    style="@style/Text.FieldLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="DeepSeek API Key" />
+
+                <EditText
+                    android:id="@+id/et_api_key"
+                    style="@style/Widget.Aicy.Input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="sk-..."
+                    android:inputType="textPassword"
+                    android:singleLine="true" />
+
+                <TextView
+                    style="@style/Text.FieldLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Base URL" />
+
+                <EditText
+                    android:id="@+id/et_base_url"
+                    style="@style/Widget.Aicy.Input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="https://api.deepseek.com"
+                    android:inputType="textUri"
+                    android:singleLine="true" />
+
+                <TextView
+                    style="@style/Text.FieldLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="模型名称" />
+
+                <EditText
+                    android:id="@+id/et_model"
+                    style="@style/Widget.Aicy.Input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="deepseek-chat"
+                    android:inputType="text"
+                    android:singleLine="true" />
+            </LinearLayout>
+
+            <!-- 人设卡 -->
+            <LinearLayout
+                style="@style/Widget.Aicy.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    style="@style/Text.SectionTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="人设卡" />
+
+                <TextView
+                    style="@style/Text.SectionDesc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="可以保存多套系统提示词，点一下即可切换。Aicy 的回答会使用当前选中的人设。" />
+
+                <TextView
+                    android:id="@+id/tv_active_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="当前生效：默认人设"
+                    android:textColor="@color/md_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/ll_cards"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="vertical" />
+
+                <Button
+                    android:id="@+id/btn_new_card"
+                    style="@style/Widget.Aicy.Button.Tonal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="＋ 新建人设" />
+
+                <TextView
+                    style="@style/Text.FieldLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="当前人设内容（可直接修改）" />
+
+                <EditText
+                    android:id="@+id/et_prompt"
+                    style="@style/Widget.Aicy.Input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textMultiLine"
+                    android:minLines="4"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- 对话上下文 -->
+            <LinearLayout
+                style="@style/Widget.Aicy.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    style="@style/Text.SectionTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="对话上下文" />
+
+                <TextView
+                    style="@style/Text.SectionDesc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="无限模式下保留全部历史；超出字符预算时，会把更早的话题压缩成摘要一起发送，避免超出模型上限。" />
+
+                <Switch
+                    android:id="@+id/sw_unlimited"
+                    style="@style/Widget.Aicy.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="无限上下文（推荐）" />
+
+                <TextView
+                    style="@style/Text.FieldLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="历史字符预算（无限模式，2000-200000）" />
+
+                <EditText
+                    android:id="@+id/et_context_budget"
+                    style="@style/Widget.Aicy.Input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="24000"
+                    android:inputType="number"
+                    android:singleLine="true" />
+
+                <TextView
+                    style="@style/Text.FieldLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="普通模式保留轮数（0=不记忆，最多 30）" />
+
+                <EditText
+                    android:id="@+id/et_context_turns"
+                    style="@style/Widget.Aicy.Input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="6"
+                    android:inputType="number"
+                    android:singleLine="true" />
+
+                <TextView
+                    style="@style/Text.FieldLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="最大 tokens（500-8000）" />
+
+                <EditText
+                    android:id="@+id/et_max_tokens"
+                    style="@style/Widget.Aicy.Input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="500"
+                    android:inputType="number"
+                    android:singleLine="true" />
+
+                <TextView
+                    style="@style/Text.FieldLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Temperature（0-2）" />
+
+                <EditText
+                    android:id="@+id/et_temperature"
+                    style="@style/Widget.Aicy.Input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="0.7"
+                    android:inputType="numberDecimal"
+                    android:singleLine="true" />
+
+                <TextView
+                    style="@style/Text.FieldLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="回答最大字数（0=不截断）" />
+
+                <EditText
+                    android:id="@+id/et_max_chars"
+                    style="@style/Widget.Aicy.Input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="300"
+                    android:inputType="number"
+                    android:singleLine="true" />
+            </LinearLayout>
+
+            <!-- 接管范围 -->
+            <LinearLayout
+                style="@style/Widget.Aicy.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    style="@style/Text.SectionTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="接管范围" />
+
+                <TextView
+                    style="@style/Text.SectionDesc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="天气、闹钟、打开应用、原生“播放音乐”等设备指令会保留 Aicy 原生行为。" />
+
+                <Switch
+                    android:id="@+id/sw_chat"
+                    style="@style/Widget.Aicy.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="聊天类（CHAT）" />
+
+                <Switch
+                    android:id="@+id/sw_openqa"
+                    style="@style/Widget.Aicy.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="开放问答（OPENQA）" />
+
+                <Switch
+                    android:id="@+id/sw_search"
+                    style="@style/Widget.Aicy.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="搜索类（SEARCH）" />
+
+                <Switch
+                    android:id="@+id/sw_baike"
+                    style="@style/Widget.Aicy.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="百科类（BAIKE）" />
+            </LinearLayout>
+
+            <!-- 语音播报 -->
+            <LinearLayout
+                style="@style/Widget.Aicy.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    style="@style/Text.SectionTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="语音播报" />
+
+                <TextView
+                    style="@style/Text.SectionDesc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="魅族在线 TTS 目前服务端异常（Gateway:GRPC_ERROR），建议保持强制离线播报。" />
+
+                <Switch
+                    android:id="@+id/sw_offline_tts"
+                    style="@style/Widget.Aicy.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="强制使用离线 TTS（推荐）" />
+
+                <Switch
+                    android:id="@+id/sw_tts_online"
+                    style="@style/Widget.Aicy.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="回答使用在线自然语音（可选，默认关闭）" />
+
+                <TextView
+                    style="@style/Text.FieldLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="在线语音语速（1-8，仅在线语音生效）" />
+
+                <EditText
+                    android:id="@+id/et_tts_speed"
+                    style="@style/Widget.Aicy.Input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="5"
+                    android:inputType="number"
+                    android:singleLine="true" />
+            </LinearLayout>
+
+            <!-- 余额查询 -->
+            <LinearLayout
+                style="@style/Widget.Aicy.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    style="@style/Text.SectionTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="余额查询（多平台）" />
+
+                <TextView
+                    style="@style/Text.SectionDesc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="DeepSeek 余额使用上面的 API Key；其余平台可选。问“所有平台余额”时只查询已填写的平台。" />
+
+                <Switch
+                    android:id="@+id/sw_balance"
+                    style="@style/Widget.Aicy.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="允许语音查询余额" />
+
+                <TextView
+                    style="@style/Text.FieldLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Moonshot / Kimi API Key（可选）" />
+
+                <EditText
+                    android:id="@+id/et_moonshot_key"
+                    style="@style/Widget.Aicy.Input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="sk-..."
+                    android:inputType="textPassword"
+                    android:singleLine="true" />
+
+                <TextView
+                    style="@style/Text.FieldLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="硅基流动 SiliconFlow API Key（可选）" />
+
+                <EditText
+                    android:id="@+id/et_siliconflow_key"
+                    style="@style/Widget.Aicy.Input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="sk-..."
+                    android:inputType="textPassword"
+                    android:singleLine="true" />
+
+                <TextView
+                    style="@style/Text.FieldLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="OpenRouter API Key（可选）" />
+
+                <EditText
+                    android:id="@+id/et_openrouter_key"
+                    style="@style/Widget.Aicy.Input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="sk-or-..."
+                    android:inputType="textPassword"
+                    android:singleLine="true" />
+
+                <Button
+                    android:id="@+id/btn_balance"
+                    style="@style/Widget.Aicy.Button.Tonal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="立即查询余额" />
+            </LinearLayout>
+
+            <!-- 本地音视频 -->
+            <LinearLayout
+                style="@style/Widget.Aicy.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    style="@style/Text.SectionTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="本地音视频播放" />
+
+                <TextView
+                    style="@style/Text.SectionDesc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="说“播放本地音乐 稻香”即可。支持模糊搜索；音频和视频可以分别指定播放器。" />
+
+                <Switch
+                    android:id="@+id/sw_media"
+                    style="@style/Widget.Aicy.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="允许语音播放本机音视频" />
+
+                <TextView
+                    style="@style/Text.FieldLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="媒体搜索目录（每行一个，留空使用默认目录）" />
+
+                <EditText
+                    android:id="@+id/et_media_roots"
+                    style="@style/Widget.Aicy.Input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="/storage/emulated/0/Music"
+                    android:inputType="textMultiLine"
+                    android:minLines="2" />
+
+                <TextView
+                    style="@style/Text.FieldLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="音频播放器" />
+
+                <TextView
+                    android:id="@+id/tv_player_audio"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="当前：跟随系统默认"
+                    android:textColor="@color/md_on_surface_variant"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btn_player_audio"
+                    style="@style/Widget.Aicy.Button.Outline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="选择音频播放器" />
+
+                <TextView
+                    style="@style/Text.FieldLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="视频播放器" />
+
+                <TextView
+                    android:id="@+id/tv_player_video"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="当前：跟随系统默认"
+                    android:textColor="@color/md_on_surface_variant"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btn_player_video"
+                    style="@style/Widget.Aicy.Button.Outline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="选择视频播放器" />
+
+                <Button
+                    android:id="@+id/btn_media_test"
+                    style="@style/Widget.Aicy.Button.Tonal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="测试：搜索并播放第一个文件" />
+            </LinearLayout>
+
+            <!-- 调试 -->
+            <LinearLayout
+                style="@style/Widget.Aicy.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    style="@style/Text.SectionTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="调试" />
+
+                <Switch
+                    android:id="@+id/sw_toast"
+                    style="@style/Widget.Aicy.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="请求失败时弹出提示" />
+
+                <Switch
+                    android:id="@+id/sw_debug"
+                    style="@style/Widget.Aicy.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="调试：不请求网络，返回模拟回答" />
+
+                <Button
+                    android:id="@+id/btn_test"
+                    style="@style/Widget.Aicy.Button.Outline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="测试 DeepSeek 连接" />
+            </LinearLayout>
+
+            <!-- 状态 -->
+            <LinearLayout
+                style="@style/Widget.Aicy.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    style="@style/Text.SectionTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="状态" />
+
+                <TextView
+                    android:id="@+id/tv_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_input"
+                    android:padding="14dp"
+                    android:text="API Key 只保存在本机。"
+                    android:textColor="@color/md_on_surface_variant"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:text="Aicy DeepSeek · RTSfire × DeepSeek AI · v1.1.0"
+                    android:textColor="@color/md_on_surface_variant"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- 底部保存栏 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/md_surface"
+        android:elevation="8dp"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <Button
+            android:id="@+id/btn_save"
+            style="@style/Widget.Aicy.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="保存配置" />
+    </LinearLayout>
+
+</LinearLayout>

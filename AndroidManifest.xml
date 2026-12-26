@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.rtsfire.aicydeepseek"
+    android:versionCode="2"
+    android:versionName="1.1.0">
+
+    <uses-sdk
+        android:minSdkVersion="23"
+        android:targetSdkVersion="28" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 读取本机音乐/视频文件，并用系统播放器播放。 -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_launcher"
+        android:label="Aicy DeepSeek"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AicyDeepSeek"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="true"
+            android:label="Aicy DeepSeek 设置">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            配置以只读 ContentProvider 的形式暴露给被 hook 的 Aicy 进程
+            （Aicy 与系统共享 uid=1000，Provider 内只允许 system/root/自身读取）。
+        -->
+        <provider
+            android:name=".ConfigProvider"
+            android:authorities="com.rtsfire.aicydeepseek.config"
+            android:exported="true"
+            android:grantUriPermissions="true" />
+
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+        <meta-data
+            android:name="xposeddescription"
+            android:value="让魅族 Aicy 语音接入 DeepSeek 等大模型来回答并播报问题，支持人设卡与无限上下文" />
+        <meta-data
+            android:name="xposedminversion"
+            android:value="82" />
+    </application>
+</manifest>
